@@ -1,0 +1,57 @@
+{
+  "id": "animated-cta",
+  "name": "Animated CTA",
+  "category": "CTA",
+  "description": "Advanced animated call-to-action with rotating text, morphing backgrounds, and dynamic interactive elements.",
+  "introduction": "The Animated CTA component provides a cutting-edge conversion experience with rotating headlines, morphing backgrounds, and sophisticated animation sequences perfect for tech-forward businesses.",
+  "features": [
+    "Rotating text animation with smooth transitions",
+    "Morphing gradient background effects",
+    "Floating geometric shapes with independent motion",
+    "Typewriter effect for secondary headlines",
+    "Scale-in animations with cubic-bezier timing",
+    "Interactive hover transformations",
+    "Dynamic statistics display with staggered reveals",
+    "Glassmorphism call-to-action strip"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import AnimatedCta from './components/AnimatedCta'\n\nfunction App() {\n  return (\n    <div>\n      <AnimatedCta />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "rotatingText": {
+      "description": "Modify the rotating headline words array",
+      "location": "words array in useState hook",
+      "example": "['INNOVATE', 'ACCELERATE', 'DOMINATE', 'EXCEL']"
+    },
+    "animations": {
+      "description": "Customize animation timing and easing functions",
+      "location": "CSS keyframes and transition properties",
+      "example": "transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+    },
+    "statistics": {
+      "description": "Update performance metrics and achievement data",
+      "location": "Statistics array with number, label, and delay",
+      "example": "{ number: '500K+', label: 'Transformations', delay: '0.2s' }"
+    }
+  },
+  "props": {
+    "note": "This component is self-contained and doesn't require props. All customization is done by modifying the component file directly."
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState, useEffect } from 'react'\n\nconst AnimatedCtaPreview = () => {\n  const [isHovered, setIsHovered] = useState(false)\n  const [currentWord, setCurrentWord] = useState(0)\n  const words = ['INNOVATE', 'ACCELERATE', 'DOMINATE', 'EXCEL']\n\n  useEffect(() => {\n    const interval = setInterval(() => {\n      setCurrentWord((prev) => (prev + 1) % words.length)\n    }, 2000)\n    return () => clearInterval(interval)\n  }, [])\n\n  return (\n    <>\n      <style jsx>{`\n        .animated-cta {\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          position: relative;\n          overflow: hidden;\n        }\n\n        .rotating-word {\n          animation: wordRotate 2s ease-in-out;\n        }\n\n        @keyframes wordRotate {\n          0% { transform: rotateY(90deg); opacity: 0; }\n          50% { transform: rotateY(0deg); opacity: 1; }\n          100% { transform: rotateY(0deg); opacity: 1; }\n        }\n      `}</style>\n\n      <div className=\"min-h-screen bg-gradient-to-br from-gray-900 to-indigo-900 flex items-center justify-center p-8\">\n        <div className=\"max-w-6xl mx-auto text-center space-y-16\">\n          <h1 className=\"text-8xl font-black text-white tracking-tight\">\n            <span className=\"rotating-word text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600\" key={currentWord}>\n              {words[currentWord]}\n            </span>\n          </h1>\n          <button className=\"animated-cta bg-gradient-to-r from-orange-500 to-orange-600 text-white px-20 py-10 rounded-3xl font-black text-3xl hover:scale-125 transform transition-all duration-700\">\n            BEGIN REVOLUTION\n          </button>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default AnimatedCtaPreview"
+}

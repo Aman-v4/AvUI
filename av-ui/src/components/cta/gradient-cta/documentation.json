@@ -1,0 +1,57 @@
+{
+  "id": "gradient-cta",
+  "name": "Gradient CTA",
+  "category": "CTA",
+  "description": "Dynamic gradient call-to-action with animated background, large typography, and powerful business messaging.",
+  "introduction": "The Gradient CTA component delivers an impactful conversion section with animated gradient backgrounds, massive typography, and comprehensive business statistics perfect for enterprise landing pages.",
+  "features": [
+    "Animated gradient background with smooth transitions",
+    "Massive typography with perfect contrast",
+    "Dual action buttons with hover transformations",
+    "Real-time statistics display",
+    "Pulsing background decorations",
+    "Trust indicators with company logos",
+    "Responsive design for all devices",
+    "Fade-in animations with staggered timing"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import GradientCta from './components/GradientCta'\n\nfunction App() {\n  return (\n    <div>\n      <GradientCta />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "content": {
+      "description": "Modify main heading and business messaging",
+      "location": "Main heading and description text",
+      "example": "TRANSFORM - YOUR BUSINESS TODAY"
+    },
+    "gradient": {
+      "description": "Customize animated gradient colors",
+      "location": "CSS gradient classes and animations",
+      "example": "linear-gradient(45deg, #FF4D29, #FF8A29, #FF4D29, #FF8A29)"
+    },
+    "statistics": {
+      "description": "Update business metrics and performance data",
+      "location": "Statistics array with number and label",
+      "example": "{ number: '10M+', label: 'Active Users' }"
+    }
+  },
+  "props": {
+    "note": "This component is self-contained and doesn't require props. All customization is done by modifying the component file directly."
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst GradientCtaPreview = () => {\n  const [isHovered, setIsHovered] = useState(false)\n\n  return (\n    <>\n      <style jsx>{`\n        .gradient-cta {\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          position: relative;\n          overflow: hidden;\n        }\n\n        .gradient-cta:before {\n          content: '';\n          position: absolute;\n          top: 0;\n          left: -100%;\n          width: 100%;\n          height: 100%;\n          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);\n          transition: left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n\n        .gradient-cta:hover:before {\n          left: 100%;\n        }\n\n        .animated-gradient {\n          background: linear-gradient(45deg, #FF4D29, #FF8A29, #FF4D29, #FF8A29);\n          background-size: 400% 400%;\n          animation: gradientShift 4s ease infinite;\n        }\n\n        @keyframes gradientShift {\n          0% { background-position: 0% 50%; }\n          50% { background-position: 100% 50%; }\n          100% { background-position: 0% 50%; }\n        }\n      `}</style>\n\n      <div className=\"min-h-screen animated-gradient flex items-center justify-center p-8\">\n        <div className=\"max-w-5xl mx-auto text-center space-y-12\">\n          <h1 className=\"text-7xl md:text-8xl lg:text-9xl font-black text-white tracking-tight\">\n            TRANSFORM\n          </h1>\n          <button className=\"gradient-cta bg-white text-orange-600 px-16 py-8 rounded-2xl font-black text-2xl tracking-wide hover:scale-110 transform transition-all duration-500\">\n            START TRANSFORMATION\n          </button>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default GradientCtaPreview"
+}

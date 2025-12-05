@@ -1,0 +1,76 @@
+{
+  "id": "minimal-toggle",
+  "name": "Minimal Toggle",
+  "category": "Toggle Button",
+  "description": "Clean minimalist toggle with subtle animations, thin typography, and purposeful design restraint.",
+  "introduction": "The Minimal Toggle component delivers a sophisticated on/off control through design restraint, featuring clean lines, subtle animations, and elegant simplicity perfect for modern minimalist applications.",
+  "features": [
+    "Ultra-clean minimalist design aesthetic",
+    "Subtle hover sweep animations",
+    "Thin typography with generous spacing",
+    "Gentle floating background elements",
+    "Smooth cubic-bezier transitions",
+    "Monochromatic color scheme with accent",
+    "Progressive fade-in timing system",
+    "Clean card hover effects"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import MinimalToggle from './components/MinimalToggle'\n\nfunction App() {\n  const [isMinimal, setIsMinimal] = useState(false)\n  \n  return (\n    <div>\n      <MinimalToggle \n        isToggled={isMinimal}\n        onToggle={setIsMinimal}\n      />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "colors": {
+      "description": "Customize minimal color palette",
+      "location": "Background and accent color properties",
+      "example": "background: ${isToggled ? '#FF4D29' : '#e2e8f0'}; color: ${isToggled ? '#FF4D29' : '#64748b'};"
+    },
+    "typography": {
+      "description": "Modify font weights and letter spacing",
+      "location": "Font-weight and tracking classes",
+      "example": "font-thin text-8xl tracking-tight leading-none"
+    },
+    "animations": {
+      "description": "Adjust subtle animation timing",
+      "location": "CSS transition and animation properties",
+      "example": "transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);"
+    }
+  },
+  "props": {
+    "isToggled": {
+      "type": "boolean",
+      "required": true,
+      "description": "Controls the minimal toggle state"
+    },
+    "onToggle": {
+      "type": "function",
+      "required": true,
+      "description": "Callback function when toggle is activated"
+    },
+    "disabled": {
+      "type": "boolean",
+      "required": false,
+      "description": "Disables toggle interactions"
+    },
+    "size": {
+      "type": "string",
+      "required": false,
+      "description": "Size variant: 'small', 'medium', 'large'"
+    }
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst MinimalTogglePreview = () => {\n  const [isToggled, setIsToggled] = useState(false)\n\n  return (\n    <>\n      <style jsx>{`\n        .minimal-toggle {\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n\n        .clean-toggle {\n          width: 100px;\n          height: 50px;\n          background: ${isToggled ? '#FF4D29' : '#e2e8f0'};\n          border-radius: 25px;\n          position: relative;\n          cursor: pointer;\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n\n        .clean-knob {\n          width: 42px;\n          height: 42px;\n          background: white;\n          border-radius: 50%;\n          position: absolute;\n          top: 4px;\n          left: ${isToggled ? '54px' : '4px'};\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n      `}</style>\n\n      <div className=\"min-h-screen bg-gray-50 flex items-center justify-center p-8\">\n        <div className=\"text-center space-y-12\">\n          <h1 className=\"text-8xl font-thin text-gray-900\">\n            MINIMAL TOGGLE\n          </h1>\n          <div className=\"clean-toggle minimal-toggle\" onClick={() => setIsToggled(!isToggled)}>\n            <div className=\"clean-knob\"></div>\n          </div>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default MinimalTogglePreview"
+}

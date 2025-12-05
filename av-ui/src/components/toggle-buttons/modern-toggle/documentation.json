@@ -1,0 +1,71 @@
+{
+  "id": "modern-toggle",
+  "name": "Modern Toggle",
+  "category": "Toggle Button",
+  "description": "Contemporary toggle switch with smooth animations, gradient effects, and premium interactive design.",
+  "introduction": "The Modern Toggle component provides a sophisticated on/off control with fluid animations, gradient styling, and elegant state transitions perfect for modern applications and settings panels.",
+  "features": [
+    "Smooth toggle animation with cubic-bezier timing",
+    "Dynamic gradient background on activation",
+    "Glow effect for enabled state",
+    "Icon-based state indicators",
+    "Responsive hover effects",
+    "Premium shadow styling",
+    "Floating background decorations",
+    "Scale-in entrance animations"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import ModernToggle from './components/ModernToggle'\n\nfunction App() {\n  const [isEnabled, setIsEnabled] = useState(false)\n  \n  return (\n    <div>\n      <ModernToggle \n        isToggled={isEnabled}\n        onToggle={setIsEnabled}\n      />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "colors": {
+      "description": "Customize toggle colors and gradients",
+      "location": "CSS background and gradient properties",
+      "example": "background: linear-gradient(45deg, #FF4D29, #FF8A29)"
+    },
+    "size": {
+      "description": "Modify toggle switch dimensions",
+      "location": "Width and height properties in CSS",
+      "example": "width: 120px; height: 60px; knob: 50px x 50px"
+    },
+    "icons": {
+      "description": "Update state indicator icons",
+      "location": "SVG icons in toggle knob rendering",
+      "example": "Check icon for enabled, X icon for disabled"
+    }
+  },
+  "props": {
+    "isToggled": {
+      "type": "boolean",
+      "required": true,
+      "description": "Controls the toggle state"
+    },
+    "onToggle": {
+      "type": "function",
+      "required": true,
+      "description": "Callback function when toggle is clicked"
+    },
+    "disabled": {
+      "type": "boolean",
+      "required": false,
+      "description": "Disables the toggle interaction"
+    }
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst ModernTogglePreview = () => {\n  const [isToggled, setIsToggled] = useState(false)\n\n  return (\n    <>\n      <style jsx>{`\n        .modern-toggle {\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          position: relative;\n          overflow: hidden;\n        }\n\n        .toggle-switch {\n          width: 120px;\n          height: 60px;\n          background: ${isToggled ? 'linear-gradient(45deg, #FF4D29, #FF8A29)' : '#e2e8f0'};\n          border-radius: 30px;\n          position: relative;\n          cursor: pointer;\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n\n        .toggle-knob {\n          width: 50px;\n          height: 50px;\n          background: white;\n          border-radius: 50%;\n          position: absolute;\n          top: 5px;\n          left: ${isToggled ? '65px' : '5px'};\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n      `}</style>\n\n      <div className=\"min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-8\">\n        <div className=\"toggle-switch modern-toggle\" onClick={() => setIsToggled(!isToggled)}>\n          <div className=\"toggle-knob\"></div>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default ModernTogglePreview"
+}

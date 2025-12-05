@@ -1,0 +1,58 @@
+{
+  "id": "login-navbar",
+  "name": "Login Navbar",
+  "category": "Navigation",
+  "description": "A professional navigation bar with integrated login and signup buttons, perfect for applications requiring user authentication.",
+  "introduction": "The Login Navbar component provides a complete navigation solution with built-in authentication controls. It features a clean layout with navigation links on the left, authentication buttons on the right, and a responsive mobile menu that includes the auth controls.",
+  "features": [
+    "Integrated login and signup buttons with distinct styling",
+    "Responsive design with mobile-optimized auth controls",
+    "Clean separation between navigation and authentication",
+    "Professional button styling with hover effects",
+    "Animated underline hover effects on navigation links",
+    "Smooth color transitions on hover interactions",
+    "Mobile menu includes auth buttons below navigation",
+    "Accessible keyboard navigation",
+    "Smooth transitions and animations"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import LoginNavbar from './components/LoginNavbar'\n\nfunction App() {\n  return (\n    <div>\n      <LoginNavbar />\n      {/* Your page content */}\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "authButtons": {
+      "description": "Customize the authentication buttons styling and text",
+      "location": "Auth Buttons section around line 35-40",
+      "example": "// Login Button\n<button className=\"text-gray-700 hover:text-blue-600\">\n  Login\n</button>\n// Signup Button\n<button className=\"bg-blue-600 hover:bg-blue-700 text-white\">\n  Sign Up\n</button>"
+    },
+    "colors": {
+      "description": "Change button and text colors using Tailwind classes",
+      "location": "Button and link className attributes",
+      "example": "bg-blue-600 → bg-green-600, text-blue-600 → text-green-600"
+    },
+    "spacing": {
+      "description": "Adjust spacing between navigation items and auth buttons",
+      "location": "Container spacing classes",
+      "options": ["space-x-4 (default)", "space-x-6", "space-x-8", "px-4", "px-6", "px-8"]
+    }
+  },
+  "props": {
+    "note": "This component is self-contained and doesn't require props. All customization is done by modifying the component file directly."
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst LoginNavbar = () => {\n  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)\n\n  const toggleMobileMenu = () => {\n    setIsMobileMenuOpen(!isMobileMenuOpen)\n  }\n\n  const navItems = [\n    { name: 'Home', href: '#home' },\n    { name: 'About', href: '#about' },\n    { name: 'Services', href: '#services' },\n    { name: 'Contact', href: '#contact' }\n  ]\n\n  return (\n    <nav className=\"bg-white shadow-lg border-b\">\n      <div className=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8\">\n        <div className=\"flex justify-between items-center h-16\">\n          {/* Logo */}\n          <div className=\"flex items-center\">\n            <div className=\"flex-shrink-0\">\n              <h1 className=\"text-xl font-bold text-gray-800\">Brand</h1>\n            </div>\n          </div>\n\n          {/* Desktop Navigation */}\n          <div className=\"hidden md:flex items-center space-x-8\">\n            {navItems.map((item, index) => (\n              <a\n                key={index}\n                href={item.href}\n                className=\"text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors duration-200\"\n              >\n                {item.name}\n              </a>\n            ))}\n          </div>\n\n          {/* Auth Buttons */}\n          <div className=\"hidden md:flex items-center space-x-4\">\n            <button className=\"text-gray-700 hover:text-blue-600 px-4 py-2 text-sm font-medium transition-colors duration-200\">\n              Login\n            </button>\n            <button className=\"bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors duration-200\">\n              Sign Up\n            </button>\n          </div>\n\n          {/* Mobile menu button */}\n          <div className=\"md:hidden flex items-center\">\n            <button\n              onClick={toggleMobileMenu}\n              className=\"text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600\"\n            >\n              <svg className=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">\n                {isMobileMenuOpen ? (\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M6 18L18 6M6 6l12 12\" />\n                ) : (\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M4 6h16M4 12h16M4 18h16\" />\n                )}\n              </svg>\n            </button>\n          </div>\n        </div>\n\n        {/* Mobile Navigation */}\n        <div className={`md:hidden transition-all duration-300 ease-in-out ${\n          isMobileMenuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'\n        }`}>\n          <div className=\"px-2 pt-2 pb-4 space-y-2 sm:px-3\">\n            {navItems.map((item, index) => (\n              <a\n                key={index}\n                href={item.href}\n                className=\"text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium transition-colors duration-200\"\n                onClick={() => setIsMobileMenuOpen(false)}\n              >\n                {item.name}\n              </a>\n            ))}\n            <div className=\"border-t pt-4 space-y-2\">\n              <button className=\"w-full text-left text-gray-700 hover:text-blue-600 px-3 py-2 text-base font-medium transition-colors duration-200\">\n                Login\n              </button>\n              <button className=\"w-full bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-base font-medium transition-colors duration-200\">\n                Sign Up\n              </button>\n            </div>\n          </div>\n        </div>\n      </div>\n    </nav>\n  )\n}\n\nexport default LoginNavbar"
+}

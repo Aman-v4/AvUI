@@ -1,0 +1,61 @@
+{
+  "id": "modern-cta",
+  "name": "Modern CTA",
+  "category": "CTA",
+  "description": "Contemporary call-to-action section with gradient text, floating animations, and professional trust indicators.",
+  "introduction": "The Modern CTA component provides a powerful conversion-focused section with eye-catching gradient text, floating background elements, and comprehensive trust-building features perfect for modern landing pages.",
+  "features": [
+    "Large gradient text with smooth animations",
+    "Floating background elements with motion",
+    "Dual action buttons with hover effects",
+    "Feature highlight grid with glassmorphism",
+    "Trust indicators and company logos",
+    "Responsive design for all screen sizes",
+    "Professional fade-in animations"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import ModernCta from './components/ModernCta'\n\nfunction App() {\n  return (\n    <div>\n      <ModernCta />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "content": {
+      "description": "Modify heading text and call-to-action copy",
+      "location": "Main heading and description text",
+      "example": "READY TO START? - Join thousands of satisfied customers"
+    },
+    "colors": {
+      "description": "Customize gradient colors and theme",
+      "location": "CSS gradient classes",
+      "example": "from-orange-500 to-red-500"
+    },
+    "features": {
+      "description": "Update feature grid content and icons",
+      "location": "Features array with icon, title, desc",
+      "example": "{ icon: '⚡', title: 'Lightning Fast', desc: 'Instant setup' }"
+    },
+    "image": {
+      "description": "You can edit the image as per your liking by changing the src attribute",
+      "location": "img tag src attribute",
+      "example": "src=\"/work.jpg\" or src=\"/your-custom-image.jpg\""
+    }
+  },
+  "props": {
+    "note": "This component is self-contained and doesn't require props. All customization is done by modifying the component file directly."
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "const ModernCtaPreview = () => {\n\n  return (\n    <>\n      <section className=\"overflow-hidden bg-[#FFEBE0] sm:grid sm:grid-cols-2\">\n        <div className=\"p-8 md:p-12 lg:px-16 lg:py-24\">\n          <div className=\"mx-auto max-w-xl text-center ltr:sm:text-left rtl:sm:text-right\">\n            <h2 className=\"text-2xl font-bold text-gray-900 md:text-3xl\">\n              Lorem, ipsum dolor sit amet consectetur adipisicing elit\n            </h2>\n\n            <p className=\"hidden text-gray-500 md:mt-4 md:block\">\n              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, egestas tempus tellus etiam\n              sed. Quam a scelerisque amet ullamcorper eu enim et fermentum, augue. Aliquet amet volutpat\n              quisque ut interdum tincidunt duis.\n            </p>\n\n            <div className=\"mt-4 md:mt-8\">\n              <a\n                href=\"#\"\n                className=\"inline-block rounded-sm bg-[#FF4D29] px-12 py-3 text-sm font-medium text-white transition hover:bg-[#FF4D29]/80 focus:ring-3 focus:ring-yellow-400 focus:outline-hidden\"\n              >\n                Get Started Today\n              </a>\n            </div>\n          </div>\n        </div>\n\n        <img\n          alt=\"\"\n          src=\"https://images.unsplash.com/photo-1497366216548-37526070297c?w=1770&q=80\"\n          className=\"h-56 w-full object-cover sm:h-full\"\n        />\n      </section>\n    </>\n  )\n}\n\nexport default ModernCtaPreview"
+}

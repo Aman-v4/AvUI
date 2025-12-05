@@ -1,0 +1,58 @@
+{
+  "id": "button-three",
+  "name": "Button Three",
+  "category": "Buttons",
+  "description": "Interactive buttons with engaging animation effects including pulse, bounce, wiggle, slide, morph, and float animations.",
+  "introduction": "The Button Three component brings life to your interface with a variety of engaging animations. Each button type offers unique motion effects that enhance user interaction and provide delightful feedback.",
+  "features": [
+    "Multiple animation types (pulse, bounce, wiggle, slide, morph, float)",
+    "Smooth hover interactions with enhanced effects",
+    "Customizable animation timing and intensity",
+    "Responsive design that works on all devices",
+    "Professional gradient backgrounds",
+    "Scale and shadow effects on hover",
+    "Accessibility-friendly animations"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import ButtonThree from './components/ButtonThree'\n\nfunction App() {\n  return (\n    <div>\n      <ButtonThree animation=\"pulse\">Pulse Effect</ButtonThree>\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "animations": {
+      "description": "Choose from various animation types",
+      "location": "CSS animation classes",
+      "example": "pulse-button, bounce-button, wiggle-button"
+    },
+    "timing": {
+      "description": "Adjust animation duration and timing functions",
+      "location": "CSS animation properties",
+      "options": ["1s", "2s", "3s", "ease", "ease-in-out", "cubic-bezier"]
+    },
+    "effects": {
+      "description": "Modify hover effects and transitions",
+      "location": "Hover state classes",
+      "example": "hover:scale-105, hover:shadow-2xl"
+    }
+  },
+  "props": {
+    "children": "Button text content",
+    "animation": "Animation type (pulse, bounce, wiggle, slide, morph, float)",
+    "onClick": "Click handler function"
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "<button\n  class=\"cursor-pointer bg-[#FF4D29] px-6 py-3 text-lg text-white font-medium group\"\n>\n  <div class=\"relative overflow-hidden\">\n    <p\n      class=\"group-hover:-translate-y-7 duration-[1.125s] ease-[cubic-bezier(0.19,1,0.22,1)] tracking-wide\"\n    >\n      SUBMIT\n    </p>\n    <p\n      class=\"absolute top-7 left-0 group-hover:top-0 duration-[1.125s] flex justify-center text-center ease-[cubic-bezier(0.19,1,0.22,1)] tracking-wide\"\n    >\n      SUBMIT\n    </p>\n  </div>\n</button>"
+}

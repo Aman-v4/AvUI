@@ -1,0 +1,58 @@
+{
+  "id": "button-five",
+  "name": "Button Five",
+  "category": "Buttons",
+  "description": "Shape-shifting interactive buttons that transform their appearance with smooth morphing animations and dynamic effects.",
+  "introduction": "The Button Five component features shape-shifting animations that transform buttons on hover. From circles to expansions, flips to scales, these buttons provide unique interactive experiences.",
+  "features": [
+    "Shape-shifting animations (circle, expand, flip, slide, scale)",
+    "Smooth morphing transitions with cubic-bezier timing",
+    "Interactive hover states with dynamic transformations",
+    "Multiple morphing effects for different use cases",
+    "Customizable animation duration and easing",
+    "Professional gradient backgrounds",
+    "Responsive design with consistent behavior"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import ButtonFive from './components/ButtonFive'\n\nfunction App() {\n  return (\n    <div>\n      <ButtonFive type=\"circle\">Circle Me</ButtonFive>\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "morphTypes": {
+      "description": "Choose from different morphing animations",
+      "location": "CSS transform and transition classes",
+      "example": "morph-circle, morph-expand, morph-flip"
+    },
+    "timing": {
+      "description": "Adjust morphing animation timing",
+      "location": "CSS transition duration",
+      "options": ["0.5s", "0.8s", "1s", "cubic-bezier(0.25, 0.46, 0.45, 0.94)"]
+    },
+    "effects": {
+      "description": "Customize morphing effects and transformations",
+      "location": "CSS transform properties",
+      "example": "border-radius: 50%, transform: scale(1.3)"
+    }
+  },
+  "props": {
+    "children": "Button text content",
+    "type": "Morphing type (circle, expand, flip, slide, scale, mega)",
+    "onClick": "Click handler function"
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "<button\n  class=\"overflow-hidden relative w-32 p-2 h-12 bg-black text-white border-none text-lg font-bold cursor-pointer z-10 group\"\n>\n  HOVER!\n  <span\n    class=\"absolute w-36 h-32 -top-8 -left-2 bg-white rotate-12 transform scale-x-0 group-hover:scale-x-100 transition-transform group-hover:duration-500 duration-1000 origin-left\"\n  ></span>\n  <span\n    class=\"absolute w-36 h-32 -top-8 -left-2 bg-[#FF4D29]/60 rotate-12 transform scale-x-0 group-hover:scale-x-100 transition-transform group-hover:duration-700 duration-700 origin-left\"\n  ></span>\n  <span\n    class=\"absolute w-36 h-32 -top-8 -left-2 bg-[#FF4D29] rotate-12 transform scale-x-0 group-hover:scale-x-50 transition-transform group-hover:duration-1000 duration-500 origin-left\"\n  ></span>\n  <span\n    class=\"group-hover:opacity-100 group-hover:duration-1000 duration-100 opacity-0 absolute top-2.5 left-6 z-10\"\n    >Explore!\n    </span>\n</button>"
+}

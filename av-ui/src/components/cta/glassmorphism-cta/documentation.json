@@ -1,0 +1,57 @@
+{
+  "id": "glassmorphism-cta",
+  "name": "Glassmorphism CTA",
+  "category": "CTA",
+  "description": "Modern glassmorphism call-to-action with frosted glass effects, floating orbs, and sophisticated transparency aesthetics.",
+  "introduction": "The Glassmorphism CTA component delivers a premium conversion experience with frosted glass aesthetics, floating background elements, and sophisticated transparency effects perfect for luxury and tech brands.",
+  "features": [
+    "Glassmorphism design with backdrop blur effects",
+    "Floating animated background orbs",
+    "Shimmer animation on interactive elements",
+    "Particle background with smooth movement",
+    "Glow text effects with custom shadows",
+    "Slide-in animations with cubic-bezier timing",
+    "Multiple glass containers with varying opacity",
+    "Gradient overlays with transparency support"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import GlassmorphismCta from './components/GlassmorphismCta'\n\nfunction App() {\n  return (\n    <div>\n      <GlassmorphismCta />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "glassEffect": {
+      "description": "Modify transparency and blur strength",
+      "location": "CSS glass-effect class properties",
+      "example": "background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px);"
+    },
+    "colors": {
+      "description": "Customize gradient and glow colors",
+      "location": "Gradient classes and glow text shadows",
+      "example": "from-orange-400 via-pink-400 to-purple-400"
+    },
+    "features": {
+      "description": "Update feature cards content and icons",
+      "location": "Features array with icon, title, desc",
+      "example": "{ icon: '✨', title: 'Pure Elegance', desc: 'Sophisticated glass design' }"
+    }
+  },
+  "props": {
+    "note": "This component is self-contained and doesn't require props. All customization is done by modifying the component file directly."
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst GlassmorphismCtaPreview = () => {\n  const [isHovered, setIsHovered] = useState(false)\n\n  return (\n    <>\n      <style jsx>{`\n        .glassmorphism-cta {\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          position: relative;\n          overflow: hidden;\n        }\n\n        .glass-effect {\n          background: rgba(255, 255, 255, 0.1);\n          backdrop-filter: blur(20px);\n          border: 1px solid rgba(255, 255, 255, 0.2);\n        }\n\n        .glow-text {\n          text-shadow: 0 0 30px rgba(255, 77, 41, 0.5);\n        }\n      `}</style>\n\n      <div className=\"min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center p-8\">\n        <div className=\"glass-effect rounded-3xl p-16\">\n          <h1 className=\"text-7xl font-black text-white glow-text\">\n            FUTURE\n          </h1>\n          <button className=\"glassmorphism-cta glass-effect text-white px-20 py-10 rounded-3xl font-black text-3xl hover:scale-110 transform transition-all duration-700\">\n            ENTER THE FUTURE\n          </button>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default GlassmorphismCtaPreview"
+}

@@ -1,0 +1,58 @@
+{
+    "id": "basic-footer",
+    "name": "Basic Footer",
+    "category": "Footer",
+    "description": "A clean and responsive navigation bar with mobile menu functionality and smooth transitions.",
+    "introduction": "The Basic Navbar component provides a simple yet effective solution for website navigation. It features a responsive design that automatically adapts to mobile devices with a collapsible menu, smooth hover effects, and clean typography.",
+    "features": [
+      "Fully responsive design that works on all screen sizes",
+      "Collapsible mobile menu with smooth animations",
+      "Animated underline hover effects on navigation links",
+      "Smooth color transitions on hover interactions",
+      "Clean hover effects and transitions",
+      "Customizable navigation items",
+      "Accessible keyboard navigation",
+      "Lightweight and fast-loading",
+      "Professional shadow styling"
+    ],
+    "usage": {
+      "installation": [
+        "Ensure React is installed in your project",
+        "Verify Tailwind CSS is configured and working",
+        "Copy the component file to your components directory",
+        "Import and use the component in your application"
+      ],
+      "basicExample": "import BasicNavbar from './components/BasicNavbar'\n\nfunction App() {\n  return (\n    <div>\n      <BasicNavbar />\n      {/* Your page content */}\n    </div>\n  )\n}"
+    },
+    "customization": {
+      "menuItems": {
+        "description": "Modify the navItems array to customize navigation links",
+        "location": "Line 10-16 in the component file",
+        "example": "const navItems = [\n  { name: 'Home', href: '/' },\n  { name: 'About', href: '/about' },\n  { name: 'Contact', href: '/contact' }\n]"
+      },
+      "colors": {
+        "description": "Change colors by updating Tailwind CSS classes",
+        "location": "Throughout the component JSX",
+        "example": "bg-white → bg-gray-800, text-gray-700 → text-white"
+      },
+      "spacing": {
+        "description": "Adjust navbar height and spacing",
+        "location": "Container and item classes",
+        "options": ["h-16 (default)", "h-20", "h-24", "space-x-4", "space-x-8", "space-x-12"]
+      }
+    },
+    "props": {
+      "note": "This component is self-contained and doesn't require props. All customization is done by modifying the component file directly."
+    },
+    "dependencies": [
+      "React (16.8+)",
+      "Tailwind CSS (3.0+)"
+    ],
+    "browserSupport": [
+      "Chrome (latest)",
+      "Firefox (latest)",
+      "Safari (latest)",
+      "Edge (latest)"
+    ],
+    "code": "import React, { useState } from 'react'\n\nconst BasicNavbar = () => {\n  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)\n\n  const toggleMobileMenu = () => {\n    setIsMobileMenuOpen(!isMobileMenuOpen)\n  }\n\n  const navItems = [\n    { name: 'Home', href: '#home' },\n    { name: 'About', href: '#about' },\n    { name: 'Services', href: '#services' },\n    { name: 'Portfolio', href: '#portfolio' },\n    { name: 'Contact', href: '#contact' }\n  ]\n\n  return (\n    <nav className=\"bg-white shadow-lg\">\n      <div className=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8\">\n        <div className=\"flex justify-between h-16\">\n          {/* Logo */}\n          <div className=\"flex items-center\">\n            <div className=\"flex-shrink-0\">\n              <h1 className=\"text-xl font-bold text-gray-800\">Logo</h1>\n            </div>\n          </div>\n\n          {/* Desktop Navigation */}\n          <div className=\"hidden md:flex items-center space-x-8\">\n            {navItems.map((item, index) => (\n              <a\n                key={index}\n                href={item.href}\n                className=\"text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors duration-200\"\n              >\n                {item.name}\n              </a>\n            ))}\n          </div>\n\n          {/* Mobile menu button */}\n          <div className=\"md:hidden flex items-center\">\n            <button\n              onClick={toggleMobileMenu}\n              className=\"text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600\"\n            >\n              <svg className=\"h-6 w-6\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">\n                {isMobileMenuOpen ? (\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M6 18L18 6M6 6l12 12\" />\n                ) : (\n                  <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M4 6h16M4 12h16M4 18h16\" />\n                )}\n              </svg>\n            </button>\n          </div>\n        </div>\n\n        {/* Mobile Navigation */}\n        <div className={`md:hidden transition-all duration-300 ease-in-out ${\n          isMobileMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'\n        }`}>\n          <div className=\"px-2 pt-2 pb-3 space-y-1 sm:px-3\">\n            {navItems.map((item, index) => (\n              <a\n                key={index}\n                href={item.href}\n                className=\"text-gray-700 hover:text-blue-600 block px-3 py-2 text-base font-medium transition-colors duration-200\"\n                onClick={() => setIsMobileMenuOpen(false)}\n              >\n                {item.name}\n              </a>\n            ))}\n          </div>\n        </div>\n      </div>\n    </nav>\n  )\n}\n\nexport default BasicNavbar"
+  }

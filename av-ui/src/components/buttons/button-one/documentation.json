@@ -1,0 +1,64 @@
+{
+  "id": "button-one",
+  "name": "Button One",
+  "category": "Buttons",
+  "description": "A 3D push button component with realistic depth effects, smooth animations, and satisfying press interactions that mimic physical button behavior.",
+  "introduction": "The Button One component delivers a tactile, three-dimensional button experience with layered shadows and transform effects. It features a realistic push-down animation on hover and click, creating an engaging and intuitive user interaction that feels like pressing a physical button.",
+  "features": [
+    "Realistic 3D depth effect with layered shadows",
+    "Smooth push-down animation on hover and active states",
+    "Gradient background with subtle color transitions",
+    "Icon integration with smooth slide animation",
+    "Monospace uppercase typography for modern look",
+    "Customizable colors and shadow layers",
+    "Responsive transform animations with cubic-bezier easing",
+    "Brightness enhancement on hover for visual feedback"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component code to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import ButtonOnePreview from './components/ButtonOnePreview'\n\nfunction App() {\n  return (\n    <div>\n      <ButtonOnePreview />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "colors": {
+      "description": "Customize button colors by modifying the gradient and background values",
+      "location": "Button gradient classes (bg-gradient-to-l) and top layer background (bg-[#FF4D29])",
+      "example": "Change bg-[#FF4D29] to bg-[#4F46E5] for purple, or bg-gradient-to-l from-[hsl(160,50%,20%)] for green tones"
+    },
+    "animations": {
+      "description": "Adjust animation timing and transform effects",
+      "location": "Transition classes with duration and cubic-bezier easing",
+      "options": ["duration-[400ms]", "duration-[800ms]", "ease-linear", "ease-in-out"]
+    },
+    "depth": {
+      "description": "Control the 3D depth by adjusting translate-y values",
+      "location": "Transform classes on button layers",
+      "example": "Change -translate-y-1 to -translate-y-2 for more depth, group-hover:-translate-y-1.5 to group-hover:-translate-y-3 for stronger hover"
+    },
+    "icon": {
+      "description": "Replace or remove the arrow icon with any SVG",
+      "location": "SVG element inside the button div",
+      "example": "Swap with your custom icon or remove the entire <svg> block"
+    }
+  },
+  "props": {
+    "buttonText": "Text displayed on the button (default: 'Submit')",
+    "className": "Additional CSS classes for customization",
+    "onClick": "Click handler function"
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "<button\n  className=\"relative group border-none bg-transparent p-0 outline-none cursor-pointer font-mono font-light uppercase text-base\"\n>\n  <span\n    className=\"absolute top-0 left-0 w-full h-full bg-black bg-opacity-25 rounded-lg transform translate-y-0.5 transition duration-[600ms] ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:translate-y-1 group-hover:duration-[250ms] group-active:translate-y-px\"\n  ></span>\n\n  <span\n    className=\"absolute top-0 left-0 w-full h-full rounded-lg bg-gradient-to-l from-[hsl(217,33%,16%)] via-[hsl(217,33%,32%)] to-[hsl(217,33%,16%)]\"\n  ></span>\n\n  <div\n    className=\"relative flex items-center justify-between py-3 px-6 text-lg text-white rounded-lg transform -translate-y-1 bg-[#FF4D29] gap-2 transition duration-[600ms] ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:-translate-y-1.5 group-hover:duration-[250ms] group-active:-translate-y-0.5 brightness-100 group-hover:brightness-110\"\n  >\n    <span className=\"select-none tracking-widest font-semibold\">Submit</span>\n\n    <svg\n      viewBox=\"0 0 20 20\"\n      fill=\"currentColor\"\n      className=\"w-5 h-5 ml-2 -mr-1 transition duration-250 group-hover:translate-x-1\"\n    >\n      <path\n        clip-rule=\"evenodd\"\n        d=\"M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z\"\n        fill-rule=\"evenodd\"\n      ></path>\n    </svg>\n  </div>\n</button>"
+}

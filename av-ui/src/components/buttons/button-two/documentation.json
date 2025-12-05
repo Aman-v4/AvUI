@@ -1,0 +1,58 @@
+{
+  "id": "button-two",
+  "name": "Button Two",
+  "category": "Buttons",
+  "description": "Dynamic animated gradient buttons with flowing color transitions and smooth background animations.",
+  "introduction": "The Button Two component features stunning animated gradients that shift and flow continuously, creating an eye-catching and modern interactive element perfect for call-to-action buttons.",
+  "features": [
+    "Dynamic animated gradients with continuous color flow",
+    "Multiple gradient themes (Fire, Ocean, Sunset, Sky, Nature)",
+    "Smooth hover animations with scale and shadow effects",
+    "Responsive design that adapts to all screen sizes",
+    "Customizable animation speed and direction",
+    "Professional hover states with enhanced effects",
+    "Multiple size variants for different use cases"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import ButtonTwoPreview from './components/ButtonTwoPreview'\n\nfunction App() {\n  return (\n    <div>\n      <ButtonTwoPreview variant=\"fire\">Fire Power</ButtonTwoPreview>\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "gradients": {
+      "description": "Modify gradient colors and animation patterns",
+      "location": "CSS gradient background classes",
+      "example": "background: linear-gradient(45deg, #FF4D29, #FF8A29)"
+    },
+    "animations": {
+      "description": "Adjust animation timing and direction",
+      "location": "Animation duration and keyframe settings",
+      "options": ["2s", "3s", "4s", "reverse", "alternate"]
+    },
+    "variants": {
+      "description": "Choose from different gradient themes",
+      "location": "CSS gradient classes",
+      "example": "gradient-button-fire, gradient-button-ocean"
+    }
+  },
+  "props": {
+    "children": "Button text content",
+    "variant": "Gradient theme (fire, ocean, sunset, sky, nature)",
+    "onClick": "Click handler function"
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "<button\n  class=\"text-lg w-32 h-12 bg-[#FF4D29]/70 text-white relative overflow-hidden group z-10 hover:text-white duration-1000 cursor-pointer active:scale-80 tracking-wide\"\n>\n  <span\n    class=\"absolute bg-white w-36 h-36 rounded-full group-hover:scale-100 scale-0 -z-10 -left-2 -top-10 group-hover:duration-500 duration-800 origin-center transform transition-all\"\n  ></span>\n  <span\n    class=\"absolute bg-[#FF4D29] w-36 h-36 -left-2 -top-10 rounded-full group-hover:scale-100 scale-0 -z-10 group-hover:duration-700 duration-500 origin-center transform transition-all\"\n  ></span>\n  SUBMIT\n</button>"
+}

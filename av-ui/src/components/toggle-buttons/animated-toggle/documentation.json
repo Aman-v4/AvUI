@@ -1,0 +1,76 @@
+{
+  "id": "animated-toggle",
+  "name": "Animated Toggle",
+  "category": "Toggle Button",
+  "description": "Advanced animated toggle with morphing shapes, energy effects, and dynamic visual transformations.",
+  "introduction": "The Animated Toggle component delivers a cutting-edge interactive experience with shape morphing, pulse rings, energy beams, and sophisticated animation choreography perfect for futuristic applications.",
+  "features": [
+    "Shape morphing from circle to rounded rectangle",
+    "360-degree rotation animation on state change",
+    "Pulse ring expansion effects",
+    "Energy beam visualization",
+    "Dynamic scaling and shadow effects",
+    "Floating particle background",
+    "Text morphing with color transitions",
+    "Multi-layered visual effects system"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import AnimatedToggle from './components/AnimatedToggle'\n\nfunction App() {\n  const [isPowered, setIsPowered] = useState(false)\n  \n  return (\n    <div>\n      <AnimatedToggle \n        isToggled={isPowered}\n        onToggle={setIsPowered}\n      />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "morphing": {
+      "description": "Customize shape transformation properties",
+      "location": "CSS morphing-toggle and morphing-knob classes",
+      "example": "border-radius: ${isToggled ? '20px' : '35px'}; transform: rotate(360deg)"
+    },
+    "effects": {
+      "description": "Modify energy beam and pulse ring animations",
+      "location": "CSS pulse-ring and energy-beam classes",
+      "example": "animation: pulseExpand 2s ease-out infinite"
+    },
+    "colors": {
+      "description": "Update gradient and glow color schemes",
+      "location": "Gradient backgrounds and shadow effects",
+      "example": "linear-gradient(45deg, #FF4D29, #FF8A29)"
+    }
+  },
+  "props": {
+    "isToggled": {
+      "type": "boolean",
+      "required": true,
+      "description": "Controls the toggle animation state"
+    },
+    "onToggle": {
+      "type": "function",
+      "required": true,
+      "description": "Callback function when toggle is activated"
+    },
+    "disabled": {
+      "type": "boolean",
+      "required": false,
+      "description": "Disables all animations and interactions"
+    },
+    "size": {
+      "type": "string",
+      "required": false,
+      "description": "Size variant: 'small', 'medium', 'large'"
+    }
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst AnimatedTogglePreview = () => {\n  const [isToggled, setIsToggled] = useState(false)\n\n  return (\n    <>\n      <style jsx>{`\n        .morphing-toggle {\n          width: 140px;\n          height: 70px;\n          background: ${isToggled ? 'linear-gradient(45deg, #FF4D29, #FF8A29)' : 'linear-gradient(45deg, #64748b, #94a3b8)'};\n          border-radius: ${isToggled ? '20px' : '35px'};\n          position: relative;\n          cursor: pointer;\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          transform: ${isToggled ? 'scale(1.1)' : 'scale(1)'};\n        }\n\n        .morphing-knob {\n          width: ${isToggled ? '65px' : '60px'};\n          height: ${isToggled ? '65px' : '60px'};\n          background: white;\n          border-radius: ${isToggled ? '15px' : '50%'};\n          position: absolute;\n          top: ${isToggled ? '2.5px' : '5px'};\n          left: ${isToggled ? '72.5px' : '5px'};\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          transform: ${isToggled ? 'rotate(360deg)' : 'rotate(0deg)'};\n        }\n      `}</style>\n\n      <div className=\"min-h-screen bg-gradient-to-br from-gray-900 to-indigo-900 flex items-center justify-center p-8\">\n        <div className=\"morphing-toggle\" onClick={() => setIsToggled(!isToggled)}>\n          <div className=\"morphing-knob\"></div>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default AnimatedTogglePreview"
+}

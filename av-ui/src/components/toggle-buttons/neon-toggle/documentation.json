@@ -1,0 +1,76 @@
+{
+  "id": "neon-toggle",
+  "name": "Neon Toggle",
+  "category": "Toggle Button",
+  "description": "Futuristic cyber toggle with electric neon effects, pulsing energy, and cyberpunk aesthetics.",
+  "introduction": "The Neon Toggle component delivers a cutting-edge cyberpunk experience with electric neon glows, pulsing energy effects, and futuristic digital aesthetics perfect for sci-fi and gaming applications.",
+  "features": [
+    "Electric neon glow effects with pulsing animation",
+    "Cyberpunk-inspired visual design",
+    "Glitch text animations on state change",
+    "Circuit board background patterns",
+    "Floating energy orbs with blur effects",
+    "Holographic scanning overlays",
+    "Terminal-style status display",
+    "Multi-color neon shadow system"
+  ],
+  "usage": {
+    "installation": [
+      "Ensure React is installed in your project",
+      "Verify Tailwind CSS is configured and working",
+      "Copy the component file to your components directory",
+      "Import and use the component in your application"
+    ],
+    "basicExample": "import NeonToggle from './components/NeonToggle'\n\nfunction App() {\n  const [isCyberActive, setIsCyberActive] = useState(false)\n  \n  return (\n    <div>\n      <NeonToggle \n        isToggled={isCyberActive}\n        onToggle={setIsCyberActive}\n      />\n    </div>\n  )\n}"
+  },
+  "customization": {
+    "neonColors": {
+      "description": "Customize neon glow colors and intensity",
+      "location": "Box-shadow and text-shadow properties",
+      "example": "box-shadow: 0 0 30px rgba(255, 77, 41, 0.8), inset 0 0 20px rgba(255, 77, 41, 0.2);"
+    },
+    "effects": {
+      "description": "Modify electric pulse and glitch animations",
+      "location": "CSS animation keyframes and timing",
+      "example": "animation: electricPulse 3s ease-in-out infinite;"
+    },
+    "cyberpunk": {
+      "description": "Update cyberpunk theme colors and patterns",
+      "location": "Background gradients and circuit patterns",
+      "example": "background-image: linear-gradient(90deg, rgba(255, 77, 41, 0.1) 1px, transparent 1px);"
+    }
+  },
+  "props": {
+    "isToggled": {
+      "type": "boolean",
+      "required": true,
+      "description": "Controls the neon toggle power state"
+    },
+    "onToggle": {
+      "type": "function",
+      "required": true,
+      "description": "Callback function when neon toggle is activated"
+    },
+    "disabled": {
+      "type": "boolean",
+      "required": false,
+      "description": "Disables neon effects and interactions"
+    },
+    "glowIntensity": {
+      "type": "number",
+      "required": false,
+      "description": "Neon glow intensity level (default: 0.8)"
+    }
+  },
+  "dependencies": [
+    "React (16.8+)",
+    "Tailwind CSS (3.0+)"
+  ],
+  "browserSupport": [
+    "Chrome (latest)",
+    "Firefox (latest)",
+    "Safari (latest)",
+    "Edge (latest)"
+  ],
+  "code": "import React, { useState } from 'react'\n\nconst NeonTogglePreview = () => {\n  const [isToggled, setIsToggled] = useState(false)\n\n  return (\n    <>\n      <style jsx>{`\n        .neon-switch {\n          width: 150px;\n          height: 75px;\n          background: ${isToggled ? 'linear-gradient(45deg, #000, #111)' : 'linear-gradient(45deg, #222, #333)'};\n          border: 2px solid ${isToggled ? '#FF4D29' : '#666'};\n          border-radius: 37.5px;\n          position: relative;\n          cursor: pointer;\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n          box-shadow: ${isToggled ? '0 0 30px rgba(255, 77, 41, 0.8)' : '0 0 20px rgba(102, 102, 102, 0.3)'};\n        }\n\n        .neon-knob {\n          width: 65px;\n          height: 65px;\n          background: ${isToggled ? 'radial-gradient(circle, #FF8A29, #FF4D29)' : 'radial-gradient(circle, #888, #666)'};\n          border: 2px solid ${isToggled ? '#FFA500' : '#999'};\n          border-radius: 50%;\n          position: absolute;\n          top: 4px;\n          left: ${isToggled ? '81px' : '4px'};\n          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);\n        }\n\n        .neon-text {\n          text-shadow: ${isToggled ? '0 0 20px #FF4D29, 0 0 40px #FF4D29' : '0 0 20px #666'};\n          color: ${isToggled ? '#FF8A29' : '#888'};\n        }\n      `}</style>\n\n      <div className=\"min-h-screen bg-black flex items-center justify-center p-8\">\n        <div className=\"text-center space-y-12\">\n          <h1 className=\"text-7xl font-black neon-text\">\n            NEON TOGGLE\n          </h1>\n          <div className=\"neon-switch\" onClick={() => setIsToggled(!isToggled)}>\n            <div className=\"neon-knob\"></div>\n          </div>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default NeonTogglePreview"
+}
